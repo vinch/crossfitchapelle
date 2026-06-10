@@ -5,6 +5,9 @@
   import { DAYS_OF_WEEK } from "$lib/types/schedule";
   import Header from "$lib/components/Header.svelte";
   import Footer from "$lib/components/Footer.svelte";
+  import type { PageData } from "./$types";
+
+  let { data }: { data: PageData } = $props();
 
   let activeSection = $state<string>("accueil");
   let isScrolling = $state<boolean>(false);
@@ -352,39 +355,15 @@
           >
         </div>
         <div class="a-propos-images">
-          <div
-            class="a-propos-image-wrapper image-1"
-            class:last-hovered={lastHoveredImage === "image-1"}
-            onmouseenter={() => handleImageHover("image-1")}
-          >
-            <img
-              src="/CTA1.png"
-              alt="Membre CrossFit Chapelle en entraînement"
-              class="a-propos-image"
-            />
-          </div>
-          <div
-            class="a-propos-image-wrapper image-2"
-            class:last-hovered={lastHoveredImage === "image-2"}
-            onmouseenter={() => handleImageHover("image-2")}
-          >
-            <img
-              src="/CTA2.png"
-              alt="Entraînement CrossFit à Chapelle-lez-Herlaimont"
-              class="a-propos-image"
-            />
-          </div>
-          <div
-            class="a-propos-image-wrapper image-3"
-            class:last-hovered={lastHoveredImage === "image-3"}
-            onmouseenter={() => handleImageHover("image-3")}
-          >
-            <img
-              src="/CTA3.png"
-              alt="Coaching sportif adapté à tous les niveaux"
-              class="a-propos-image"
-            />
-          </div>
+          {#each data.ctaImages as image (image.src)}
+            <div
+              class="a-propos-image-wrapper {image.className}"
+              class:last-hovered={lastHoveredImage === image.className}
+              onmouseenter={() => handleImageHover(image.className)}
+            >
+              <img src={image.src} alt={image.alt} class="a-propos-image" />
+            </div>
+          {/each}
         </div>
       </div>
     </div>
