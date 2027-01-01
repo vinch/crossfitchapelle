@@ -1,11 +1,14 @@
 <script lang="ts">
   import { createClient } from "$lib/supabase/client";
   import { goto } from "$app/navigation";
+  import { page } from "$app/state";
 
   let email = $state("");
   let loading = $state(false);
   let message = $state<{ type: "success" | "error"; text: string } | null>(
-    null
+    page.url.searchParams.has("refused")
+      ? { type: "error", text: "Ce compte n'est pas administrateur." }
+      : null
   );
   let supabase = createClient();
 
@@ -18,6 +21,7 @@
       const { error } = await supabase.auth.signInWithOtp({
         email,
         options: {
+          shouldCreateUser: false,
           emailRedirectTo: `${window.location.origin}/auth/callback?next=/admin`,
         },
       });
