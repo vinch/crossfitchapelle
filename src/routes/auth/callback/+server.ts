@@ -4,14 +4,14 @@ import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url, cookies }) => {
   const code = url.searchParams.get('code');
-  const next = url.searchParams.get('next') || '/admin';
 
   if (code) {
     const supabase = createClient(cookies);
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     
     if (!error) {
-      throw redirect(303, next);
+      // Toujours l'admin : la destination n'est pas lue dans l'adresse.
+      throw redirect(303, '/admin');
     }
   }
 
