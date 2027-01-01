@@ -1,5 +1,10 @@
 <script lang="ts">
+  import { page } from "$app/state";
+
+  const SITE_URL = "https://www.crossfitchapelle.com";
+
   let { children } = $props();
+  const pageUrl = $derived(SITE_URL + page.url.pathname);
 </script>
 
 <svelte:head>
@@ -14,17 +19,11 @@
   />
   <meta name="author" content="CrossFit Chapelle" />
   <meta name="robots" content="index, follow" />
-  <link
-    rel="canonical"
-    href="https://www.crossfit-chapelle-lez-herlaimont.com/"
-  />
+  <link rel="canonical" href={pageUrl} />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta
-    property="og:url"
-    content="https://www.crossfit-chapelle-lez-herlaimont.com/"
-  />
+  <meta property="og:url" content={pageUrl} />
   <meta
     property="og:title"
     content="CrossFit Chapelle - Salle de sport à Chapelle-lez-Herlaimont"
@@ -33,17 +32,11 @@
     property="og:description"
     content="CrossFit Chapelle - Salle de sport pour tous à partir de 6 ans. Activités physiques adaptées à votre niveau, votre âge et vos objectifs."
   />
-  <meta
-    property="og:image"
-    content="https://www.crossfit-chapelle-lez-herlaimont.com/logo.png"
-  />
+  <meta property="og:image" content="{SITE_URL}/logo.png" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
-  <meta
-    property="twitter:url"
-    content="https://www.crossfit-chapelle-lez-herlaimont.com/"
-  />
+  <meta property="twitter:url" content={pageUrl} />
   <meta
     property="twitter:title"
     content="CrossFit Chapelle - Salle de sport à Chapelle-lez-Herlaimont"
@@ -52,10 +45,7 @@
     property="twitter:description"
     content="CrossFit Chapelle - Salle de sport pour tous à partir de 6 ans. Activités physiques adaptées à votre niveau, votre âge et vos objectifs."
   />
-  <meta
-    property="twitter:image"
-    content="https://www.crossfit-chapelle-lez-herlaimont.com/logo.png"
-  />
+  <meta property="twitter:image" content="{SITE_URL}/logo.png" />
 
   <link rel="icon" type="image/png" href="/favicon.png" />
 </svelte:head>
