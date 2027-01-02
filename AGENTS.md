@@ -27,7 +27,7 @@ take-turns npm run verify   # types et build : avant chaque pull request
 ## Technique
 
 - SvelteKit 3 : sa configuration est dans `vite.config.ts` (plus de `svelte.config.js`), les imports internes s'écrivent `#lib/….ts` avec l'extension.
-- TypeScript reste en 6 : avec la 7, svelte-check ne type plus les fichiers de routes.
+- TypeScript 7 : un fichier de route (`+page.ts`, `+layout.server.ts`, `+server.ts`, `hooks.server.ts`…) donne son type à tout ce qu'il exporte (`load: PageServerLoad`, `prerender: PrerenderOption`). svelte-check ne le devine plus, et une option mal écrite passerait sans un mot. Les `.svelte` sont lus par `contentMappers`, dans `tsconfig.json`.
 - `build.target` garde la mise en page mobile sur les iPhones d'avant iOS 16.4 : ne pas l'enlever.
 
 ## En ligne
