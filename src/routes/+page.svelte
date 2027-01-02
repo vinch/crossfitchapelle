@@ -196,6 +196,9 @@
     return time.split(":").slice(0, 2).join(":");
   }
 
+  // Début de journée à 8:00
+  const DAY_START_MINUTES = 8 * 60;
+
   // Convertit une heure (HH:mm) en minutes depuis minuit
   function timeToMinutes(time: string): number {
     const [hours, minutes] = time.split(":").map(Number);
@@ -445,9 +448,7 @@
                     {const courseTextColor = $derived(schedule.course_types.text_color || "#000000")}
                     {const startMinutes = $derived(timeToMinutes(schedule.start_hour))}
                     {const endMinutes = $derived(timeToMinutes(schedule.end_hour))}
-                    {const dayStartMinutes = $derived(8 * 60)}
-                    <!-- Début de journée à 8:00 -->
-                    {const topPosition = $derived(startMinutes - dayStartMinutes)}
+                    {const topPosition = $derived(startMinutes - DAY_START_MINUTES)}
                     {const durationPixels = $derived(endMinutes - startMinutes)}
                     {const height = $derived(Math.max(durationPixels, 50))}
                     <div

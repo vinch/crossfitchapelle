@@ -21,16 +21,6 @@
     onToggleMobileMenu,
   }: Props = $props();
 
-  const defaultMenuItems = [
-    { id: "accueil", label: "Accueil" },
-    { id: "a-propos", label: "À propos" },
-    { id: "abonnements", label: "Abonnements" },
-    { id: "horaires", label: "Horaires" },
-    { id: "contact", label: "Contact" },
-  ];
-
-  const items = $derived(menuItems.length > 0 ? menuItems : defaultMenuItems);
-
   function handleLogoClick() {
     if (onLogoClick) {
       onLogoClick();
@@ -60,7 +50,7 @@
     {#if variant === "full"}
       <nav class="nav desktop-nav">
         <ul class="nav-list">
-          {#each items as item}
+          {#each menuItems as item}
             <li class="nav-item">
               <a
                 href="#{item.id}"
@@ -96,7 +86,7 @@
   {#if variant === "full" && mobileMenuOpen}
     <nav class="mobile-nav">
       <ul class="mobile-nav-list">
-        {#each items as item}
+        {#each menuItems as item}
           <li class="mobile-nav-item">
             <a
               href="#{item.id}"

@@ -15,13 +15,14 @@ export function createClient({ cookies, setHeaders }: Pick<RequestEvent, 'cookie
         setAll(cookiesToSet, headers) {
           try {
             cookiesToSet.forEach(({ name, value, options }) => {
-              cookies.set(name, value, { ...options, path: options.path || '/' });
+              cookies.set(name, value, options);
             });
             // Une réponse qui pose un cookie de session ne doit pas être mise en cache.
             setHeaders(headers);
-          } catch {
-            // La réponse est déjà partie : la session sera rafraîchie à la
-            // prochaine requête.
+          } catch (err) {
+            // Attendu si la réponse est déjà partie : la session sera rafraîchie
+            // à la prochaine requête.
+            console.error('setAll:', err);
           }
         },
       },
