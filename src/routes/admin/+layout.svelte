@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { page } from "$app/stores";
-  import { createClient } from "$lib/supabase/client";
+  import { page } from "$app/state";
+  import { createClient } from "#lib/supabase/client.ts";
   import { onMount } from "svelte";
+  import type { LayoutProps } from "./$types";
 
-  let { data, children } = $props<{ data: { session: any }; children: any }>();
+  let { data, children }: LayoutProps = $props();
   let supabase = createClient();
   let session = $state(data.session);
   let mobileMenuOpen = $state(false);
@@ -28,23 +29,23 @@
   }
 </script>
 
-{#if !session && $page.url.pathname !== "/admin/login"}
+{#if !session && page.url.pathname !== "/admin/login"}
   <!-- Redirection gérée par +layout.server.ts -->
 {/if}
 
-{#if session || $page.url.pathname === "/admin/login"}
+{#if session || page.url.pathname === "/admin/login"}
   <div class="admin-layout">
-    {#if session && $page.url.pathname !== "/admin/login"}
+    {#if session && page.url.pathname !== "/admin/login"}
       <nav class="admin-nav">
         <div class="admin-nav-container">
           <a href="/" class="admin-logo">CrossFit Chapelle</a>
           <div class="admin-nav-links desktop-nav">
-            <a href="/admin" class:active={$page.url.pathname === "/admin"}>
+            <a href="/admin" class={{ active: page.url.pathname === "/admin" }}>
               Horaires
             </a>
             <a
               href="/admin/course-types"
-              class:active={$page.url.pathname === "/admin/course-types"}
+              class={{ active: page.url.pathname === "/admin/course-types" }}
             >
               Types de cours
             </a>
@@ -71,14 +72,14 @@
           <div class="mobile-menu">
             <a
               href="/admin"
-              class:active={$page.url.pathname === "/admin"}
+              class={{ active: page.url.pathname === "/admin" }}
               onclick={closeMobileMenu}
             >
               Horaires
             </a>
             <a
               href="/admin/course-types"
-              class:active={$page.url.pathname === "/admin/course-types"}
+              class={{ active: page.url.pathname === "/admin/course-types" }}
               onclick={closeMobileMenu}
             >
               Types de cours
@@ -94,8 +95,10 @@
       </nav>
     {/if}
     <main
-      class="admin-main"
-      class:has-padding={session && $page.url.pathname !== "/admin/login"}
+      class={[
+        "admin-main",
+        { "has-padding": session && page.url.pathname !== "/admin/login" },
+      ]}
     >
       {@render children()}
     </main>

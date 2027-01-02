@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { createClient } from "$lib/supabase/client";
+  import { createClient } from "#lib/supabase/client.ts";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
 

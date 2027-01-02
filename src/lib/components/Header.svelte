@@ -21,16 +21,6 @@
     onToggleMobileMenu,
   }: Props = $props();
 
-  const defaultMenuItems = [
-    { id: "accueil", label: "Accueil" },
-    { id: "a-propos", label: "À propos" },
-    { id: "abonnements", label: "Abonnements" },
-    { id: "horaires", label: "Horaires" },
-    { id: "contact", label: "Contact" },
-  ];
-
-  const items = menuItems.length > 0 ? menuItems : defaultMenuItems;
-
   function handleLogoClick() {
     if (onLogoClick) {
       onLogoClick();
@@ -44,7 +34,7 @@
   }
 </script>
 
-<header class="header" class:scrolled={isScrolled}>
+<header class={["header", { scrolled: isScrolled }]}>
   <div class="header-container">
     <div class="logo-container">
       {#if variant === "full" && onLogoClick}
@@ -60,12 +50,11 @@
     {#if variant === "full"}
       <nav class="nav desktop-nav">
         <ul class="nav-list">
-          {#each items as item}
+          {#each menuItems as item}
             <li class="nav-item">
               <a
                 href="#{item.id}"
-                class="nav-link"
-                class:active={activeSection === item.id}
+                class={["nav-link", { active: activeSection === item.id }]}
                 onclick={(e) => handleLinkClick(item.id, e)}
               >
                 {item.label}
@@ -97,12 +86,11 @@
   {#if variant === "full" && mobileMenuOpen}
     <nav class="mobile-nav">
       <ul class="mobile-nav-list">
-        {#each items as item}
+        {#each menuItems as item}
           <li class="mobile-nav-item">
             <a
               href="#{item.id}"
-              class="mobile-nav-link"
-              class:active={activeSection === item.id}
+              class={["mobile-nav-link", { active: activeSection === item.id }]}
               onclick={(e) => handleLinkClick(item.id, e)}
             >
               {item.label}

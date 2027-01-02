@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { createClient } from "$lib/supabase/client";
+  import { createClient } from "#lib/supabase/client.ts";
   import { onMount } from "svelte";
   import type {
     ScheduleWithCourseType,
     ScheduleInsert,
     ScheduleUpdate,
     DayOfWeek,
-  } from "$lib/types/schedule";
-  import type { CourseType } from "$lib/types/course-type";
-  import { DAYS_OF_WEEK } from "$lib/types/schedule";
+  } from "#lib/types/schedule.ts";
+  import type { CourseType } from "#lib/types/course-type.ts";
+  import { DAYS_OF_WEEK } from "#lib/types/schedule.ts";
 
   let supabase = createClient();
   let schedules = $state<ScheduleWithCourseType[]>([]);
@@ -210,7 +210,7 @@
   {:else}
     <div class="schedules-grid">
       {#each DAYS_OF_WEEK as dayName, dayIndex}
-        {@const daySchedules = getSchedulesByDay(dayIndex + 1)}
+        {const daySchedules = $derived(getSchedulesByDay(dayIndex + 1))}
         <div class="day-card">
           <h3>{dayName}</h3>
           {#if daySchedules.length === 0}
@@ -218,9 +218,8 @@
           {:else}
             <div class="schedules-list">
               {#each daySchedules as schedule}
-                {@const courseColor = schedule.course_types.color || "#f0f0f0"}
-                {@const courseTextColor =
-                  schedule.course_types.text_color || "#000000"}
+                {const courseColor = $derived(schedule.course_types.color || "#f0f0f0")}
+                {const courseTextColor = $derived(schedule.course_types.text_color || "#000000")}
                 <div
                   class="schedule-item"
                   style="background-color: {courseColor}; color: {courseTextColor};"

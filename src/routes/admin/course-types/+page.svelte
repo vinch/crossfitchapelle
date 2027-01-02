@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { createClient } from "$lib/supabase/client";
+  import { createClient } from "#lib/supabase/client.ts";
   import { onMount } from "svelte";
   import type {
     CourseType,
     CourseTypeInsert,
     CourseTypeUpdate,
-  } from "$lib/types/course-type";
+  } from "#lib/types/course-type.ts";
 
   let supabase = createClient();
   let courseTypes = $state<CourseType[]>([]);

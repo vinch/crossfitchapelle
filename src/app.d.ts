@@ -1,7 +1,7 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Database } from './lib/supabase/types';
+import type { Database } from './lib/supabase/types.ts';
 
 declare global {
 	namespace App {
