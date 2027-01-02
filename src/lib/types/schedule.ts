@@ -1,4 +1,4 @@
-import type { Database } from '../supabase/types';
+import type { Database } from '../supabase/types.ts';
 
 export type Schedule = Database['public']['Tables']['schedules']['Row'];
 export type ScheduleInsert = Database['public']['Tables']['schedules']['Insert'];

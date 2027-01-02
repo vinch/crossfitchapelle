@@ -29,7 +29,7 @@
     { id: "contact", label: "Contact" },
   ];
 
-  const items = menuItems.length > 0 ? menuItems : defaultMenuItems;
+  const items = $derived(menuItems.length > 0 ? menuItems : defaultMenuItems);
 
   function handleLogoClick() {
     if (onLogoClick) {
@@ -44,7 +44,7 @@
   }
 </script>
 
-<header class="header" class:scrolled={isScrolled}>
+<header class={["header", { scrolled: isScrolled }]}>
   <div class="header-container">
     <div class="logo-container">
       {#if variant === "full" && onLogoClick}
@@ -64,8 +64,7 @@
             <li class="nav-item">
               <a
                 href="#{item.id}"
-                class="nav-link"
-                class:active={activeSection === item.id}
+                class={["nav-link", { active: activeSection === item.id }]}
                 onclick={(e) => handleLinkClick(item.id, e)}
               >
                 {item.label}
@@ -101,8 +100,7 @@
           <li class="mobile-nav-item">
             <a
               href="#{item.id}"
-              class="mobile-nav-link"
-              class:active={activeSection === item.id}
+              class={["mobile-nav-link", { active: activeSection === item.id }]}
               onclick={(e) => handleLinkClick(item.id, e)}
             >
               {item.label}

@@ -1,9 +1,9 @@
 import { createServerClient } from '@supabase/ssr';
-import type { Cookies } from '@sveltejs/kit';
-import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } from '$env/static/public';
-import type { Database } from './types';
+import type { RequestEvent } from '@sveltejs/kit';
+import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } from '$app/env/public';
+import type { Database } from './types.ts';
 
-export function createClient(cookies: Cookies) {
+export function createClient({ cookies, setHeaders }: Pick<RequestEvent, 'cookies' | 'setHeaders'>) {
   return createServerClient<Database>(
     PUBLIC_SUPABASE_URL,
     PUBLIC_SUPABASE_ANON_KEY,
@@ -12,23 +12,19 @@ export function createClient(cookies: Cookies) {
         getAll() {
           return cookies.getAll();
         },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet, headers) {
           try {
             cookiesToSet.forEach(({ name, value, options }) => {
-              if (options) {
-                cookies.set(name, value, { ...options, path: options.path || '/' });
-              } else {
-                cookies.set(name, value, { path: '/' });
-              }
+              cookies.set(name, value, { ...options, path: options.path || '/' });
             });
+            // Une réponse qui pose un cookie de session ne doit pas être mise en cache.
+            setHeaders(headers);
           } catch {
-            // The `setAll` method was called from a Server Component.
-            // This can be ignored if you have middleware refreshing
-            // user sessions.
+            // La réponse est déjà partie : la session sera rafraîchie à la
+            // prochaine requête.
           }
         },
       },
     }
   );
 }
-

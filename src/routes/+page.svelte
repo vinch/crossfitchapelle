@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { createClient } from "$lib/supabase/client";
-  import type { ScheduleWithCourseType } from "$lib/types/schedule";
-  import { DAYS_OF_WEEK } from "$lib/types/schedule";
-  import Header from "$lib/components/Header.svelte";
-  import Footer from "$lib/components/Footer.svelte";
+  import { createClient } from "#lib/supabase/client.ts";
+  import type { ScheduleWithCourseType } from "#lib/types/schedule.ts";
+  import { DAYS_OF_WEEK } from "#lib/types/schedule.ts";
+  import Header from "#lib/components/Header.svelte";
+  import Footer from "#lib/components/Footer.svelte";
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
@@ -357,8 +357,11 @@
         <div class="a-propos-images">
           {#each data.ctaImages as image (image.src)}
             <div
-              class="a-propos-image-wrapper {image.className}"
-              class:last-hovered={lastHoveredImage === image.className}
+              class={[
+                "a-propos-image-wrapper",
+                image.className,
+                { "last-hovered": lastHoveredImage === image.className },
+              ]}
               onmouseenter={() => handleImageHover(image.className)}
             >
               <img src={image.src} alt={image.alt} class="a-propos-image" />
@@ -429,27 +432,24 @@
         <div class="schedule-table-wrapper">
           <div class="schedule-table">
             {#each DAYS_OF_WEEK as dayName, dayIndex}
-              {@const day = dayIndex + 1}
-              {@const daySchedules = getSchedulesByDay(day)}
-              {@const organizedSchedules =
-                organizeSchedulesWithOverlap(daySchedules)}
+              {const day = $derived(dayIndex + 1)}
+              {const daySchedules = $derived(getSchedulesByDay(day))}
+              {const organizedSchedules = $derived(organizeSchedulesWithOverlap(daySchedules))}
               <div class="day-column" data-day={day}>
                 <div class="day-header">
                   <h3>{dayName}</h3>
                 </div>
                 <div class="day-tracks">
                   {#each organizedSchedules as schedule}
-                    {@const courseColor =
-                      schedule.course_types.color || "#f0f0f0"}
-                    {@const courseTextColor =
-                      schedule.course_types.text_color || "#000000"}
-                    {@const startMinutes = timeToMinutes(schedule.start_hour)}
-                    {@const endMinutes = timeToMinutes(schedule.end_hour)}
-                    {@const dayStartMinutes = 8 * 60}
+                    {const courseColor = $derived(schedule.course_types.color || "#f0f0f0")}
+                    {const courseTextColor = $derived(schedule.course_types.text_color || "#000000")}
+                    {const startMinutes = $derived(timeToMinutes(schedule.start_hour))}
+                    {const endMinutes = $derived(timeToMinutes(schedule.end_hour))}
+                    {const dayStartMinutes = $derived(8 * 60)}
                     <!-- Début de journée à 8:00 -->
-                    {@const topPosition = startMinutes - dayStartMinutes}
-                    {@const durationPixels = endMinutes - startMinutes}
-                    {@const height = Math.max(durationPixels, 50)}
+                    {const topPosition = $derived(startMinutes - dayStartMinutes)}
+                    {const durationPixels = $derived(endMinutes - startMinutes)}
+                    {const height = $derived(Math.max(durationPixels, 50))}
                     <div
                       class="schedule-block overlap-{schedule.overlapCount} overlap-index-{schedule.overlapIndex}"
                       style="background-color: {courseColor}; color: {courseTextColor}; top: {topPosition}px; height: {height}px;"
